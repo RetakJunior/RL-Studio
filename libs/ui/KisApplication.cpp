@@ -451,14 +451,14 @@ bool KisApplication::registerResources()
 #endif
 
     if (!KisResourceCacheDb::initialize(databaseLocation)) {
-        QMessageBox::critical(qApp->activeWindow(), i18nc("@title:window", "Krita: Fatal error"), i18n("%1\n\nKrita will quit now.", KisResourceCacheDb::lastError()));
+        QMessageBox::critical(qApp->activeWindow(), i18nc("@title:window", "RL Studio: Fatal error"), i18n("%1\n\nRL Studio will quit now.", KisResourceCacheDb::lastError()));
         return false;
     }
 
     KisResourceLocator::LocatorError r = KisResourceLocator::instance()->initialize(KoResourcePaths::getApplicationRoot() + "/share/krita");
     connect(KisResourceLocator::instance(), SIGNAL(progressMessage(const QString&)), this, SLOT(setSplashScreenLoadingText(const QString&)));
     if (r != KisResourceLocator::LocatorError::Ok && qApp->inherits("KisApplication")) {
-        QMessageBox::critical(qApp->activeWindow(), i18nc("@title:window", "Krita: Fatal error"), KisResourceLocator::instance()->errorMessages().join('\n') + i18n("\n\nKrita will quit now."));
+        QMessageBox::critical(qApp->activeWindow(), i18nc("@title:window", "RL Studio: Fatal error"), KisResourceLocator::instance()->errorMessages().join('\n') + i18n("\n\nRL Studio will quit now."));
         return false;
     }
     return true;
@@ -1279,10 +1279,10 @@ void KisApplication::resetConfig()
             }
 
             QMessageBox::information(qApp->activeWindow(),
-                                 i18nc("@title:window", "Krita"),
-                                 i18n("Krita configurations reset!\n\n"
+                                 i18nc("@title:window", "RL Studio"),
+                                 i18n("RL Studio configurations reset!\n\n"
                                       "Backup file was created at: %1\n\n"
-                                      "Restart Krita for changes to take effect.",
+                                      "Restart RL Studio for changes to take effect.",
                                       backupKritarcPath),
                                  QMessageBox::Ok, QMessageBox::Ok);
 

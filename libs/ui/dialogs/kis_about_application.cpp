@@ -37,7 +37,7 @@ public:
 KisAboutApplication::KisAboutApplication(QWidget *parent)
     : KoDialog(parent)
 {
-    setWindowTitle(i18n("About Krita"));
+    setWindowTitle(i18n("About RL Studio"));
     setButtons(KoDialog::Close);
 
     WdgAboutApplication *wdgTab = new WdgAboutApplication(this);
@@ -48,22 +48,22 @@ KisAboutApplication::KisAboutApplication(QWidget *parent)
     lblLinksText    << "<html>"
                     << "<head/>"
                     << "<body><table style=\"width:100%\" cellpadding=\"30\"><tr><td>"
-                    << i18n("<p><b>Using Krita</b></p>");
+                    << i18n("<p><b>Using RL Studio</b></p>");
 
 #ifdef Q_OS_MACOS
     // macOS store version should not contain external links containing donation buttons or forms
     if (!KisMacosEntitlements().sandbox()) {
 #endif
 
-        lblLinksText    << i18n("<p><a href=\"https://krita.org/support-us/\"><span style=\" text-decoration: underline;\">Support Krita's Development!</span></a></p>")
-                        << i18n("<p><a href=\"https://krita.org/\"><span style=\" text-decoration: underline;\">Krita Website</span></a></p>");
+        lblLinksText    << i18n("<p><a href=\"https://krita.org/support-us/\"><span style=\" text-decoration: underline;\">Support RL Studio's Development!</span></a></p>")
+                        << i18n("<p><a href=\"https://krita.org/\"><span style=\" text-decoration: underline;\">RL Studio Website</span></a></p>");
 #ifdef Q_OS_MACOS
     }
 #endif
     lblLinksText    << i18n("<p><a href=\"https://docs.krita.org/en/user_manual/getting_started.html\"><span style=\" text-decoration: underline;\">Getting Started</span></a></p>")
                     << i18n("<p><a href=\"https://docs.krita.org/\"><span style=\" text-decoration: underline;\">Manual</span></a></p>")
                     << "</td><td>"
-                    << i18n("<p><b>Coding Krita</b></p>")
+                    << i18n("<p><b>Coding RL Studio</b></p>")
                     << i18n("<p><a href=\"https://krita-artists.org\"><span style=\" text-decoration: underline;\">User Community</span></a></p>")
                     << i18n("<p><a href=\"https://invent.kde.org/graphics/krita\"><span style=\" text-decoration: underline;;\">Source Code</span></a></p>")
                     << i18n("<p><a href=\"https://api.kde.org/krita/html/classKrita.html\"><span style=\" text-decoration: underline;\">Scripting API</span></a></p>")

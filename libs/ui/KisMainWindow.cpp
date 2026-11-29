@@ -377,7 +377,7 @@ KisMainWindow::KisMainWindow(QUuid uuid)
     d->viewManager = new KisViewManager(this, actionCollection());
     KConfigGroup group( KSharedConfig::openConfig(), "theme");
 #ifndef Q_OS_HAIKU
-    d->themeManager = new Digikam::ThemeManager(group.readEntry("Theme", "Krita dark"), this);
+    d->themeManager = new Digikam::ThemeManager(group.readEntry("Theme", "RL Studio Dark"), this);
 #endif
     d->windowStateConfig = KSharedConfig::openConfig()->group("MainWindow");
 
@@ -677,6 +677,66 @@ KisMainWindow::KisMainWindow(QUuid uuid)
     }
 
     applyMainWindowSettings(d->windowStateConfig);
+
+    if (!d->windowStateConfig.hasKey("State")) {
+        auto findDocker = [this](const QString &name) -> QDockWidget * {
+            for (QDockWidget *dock : dockWidgets()) {
+                if (dock->objectName() == name) {
+                    return dock;
+                }
+            }
+            return nullptr;
+        };
+
+        QDockWidget *toolBox = findDocker(QStringLiteral("ToolBox"));
+        QDockWidget *overview = findDocker(QStringLiteral("OverviewDocker"));
+        QDockWidget *layerBox = findDocker(QStringLiteral("KisLayerBox"));
+        QDockWidget *presetDocker = findDocker(QStringLiteral("PresetDocker"));
+        QDockWidget *colorSelector = findDocker(QStringLiteral("ColorSelectorNg"));
+        QDockWidget *paletteDocker = findDocker(QStringLiteral("PaletteDocker"));
+
+        const QList<QDockWidget *> keepOpen = {
+            toolBox, overview, layerBox, presetDocker, colorSelector, paletteDocker
+        };
+        for (QDockWidget *dock : dockWidgets()) {
+            if (!keepOpen.contains(dock)) {
+                dock->hide();
+            }
+        }
+
+        if (toolBox) {
+            addDockWidget(Qt::LeftDockWidgetArea, toolBox);
+            toolBox->show();
+        }
+        if (overview) {
+            if (toolBox) {
+                splitDockWidget(toolBox, overview, Qt::Horizontal);
+            } else {
+                addDockWidget(Qt::LeftDockWidgetArea, overview);
+            }
+            overview->show();
+        }
+        if (layerBox && overview) {
+            splitDockWidget(overview, layerBox, Qt::Vertical);
+            layerBox->show();
+        }
+        if (presetDocker) {
+            if (overview) {
+                splitDockWidget(overview, presetDocker, Qt::Horizontal);
+            } else {
+                addDockWidget(Qt::LeftDockWidgetArea, presetDocker);
+            }
+            presetDocker->show();
+        }
+        if (colorSelector && presetDocker) {
+            splitDockWidget(presetDocker, colorSelector, Qt::Vertical);
+            colorSelector->show();
+        }
+        if (paletteDocker && colorSelector) {
+            splitDockWidget(colorSelector, paletteDocker, Qt::Vertical);
+            paletteDocker->show();
+        }
+    }
 }
 
 KisMainWindow::~KisMainWindow()
@@ -3002,7 +3062,7 @@ void KisMainWindow::checkSanity()
     // print error if the lcms engine is not available
     if (!KoColorSpaceEngineRegistry::instance()->contains("icc")) {
         // need to wait 1 event since exiting here would not work.
-        m_errorMessage = i18n("The Krita LittleCMS color management plugin is not installed. Krita will quit now.");
+        m_errorMessage = i18n("The RL Studio LittleCMS color management plugin is not installed. RL Studio will quit now.");
         m_dieOnError = true;
         QTimer::singleShot(0, this, SLOT(showErrorAndDie()));
         return;
