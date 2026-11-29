@@ -216,6 +216,8 @@ elseif(KRITA_STABLE_VERSION_MAJOR GREATER_EQUAL 6)
     # We don't guarantee any ABI compatibility between the releases, so there is no
     # use increasing SOVERSION too often
     math(EXPR GENERIC_KRITA_LIB_VERSION_MAJOR "${KRITA_STABLE_VERSION_MAJOR} - 6 + 21")
+else()
+    set(GENERIC_KRITA_LIB_VERSION_MAJOR 20)
 endif()
 
 set(GENERIC_KRITA_LIB_VERSION "${GENERIC_KRITA_LIB_VERSION_MAJOR}.0.0")
